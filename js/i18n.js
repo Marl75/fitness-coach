@@ -68,7 +68,8 @@ const I18N = {
     storyFlat: 'Stable à {b} depuis le {date}.', curveLater: 'La courbe apparaîtra à partir de 2 séances.',
     // Mon compte
     demoMenu: 'Compte de démo : des séances d’exemple, gardées sur cet appareil et remises à neuf chaque jour. Rien n’est envoyé.', weeklyGoal: 'Objectif par semaine',
-    resetDemo: 'Réinitialiser la démo', logout: 'Se déconnecter', language: 'Langue',
+    resetDemo: 'Réinitialiser la démo', logout: 'Se déconnecter', deleteAccount: 'Supprimer mon compte', deleteForGood: 'Supprimer définitivement',
+    deleteAccountBody: 'Ton compte, tes {n} séance(s), tes exercices créés et tes réglages seront effacés pour de bon. Pour confirmer, entre ton mot de passe.', language: 'Langue',
     // Dates et résumés
     today: 'aujourd’hui', yesterday: 'hier', daysAgo: 'il y a {n} jours', onDate: 'le {date}',
     didIt: 'Fait', notStarted: 'Pas encore commencé',
@@ -138,7 +139,8 @@ const I18N = {
     storyUp: 'From {a} to <b class="accent">{b}</b> since {date}.', storyDown: 'From {a} to {b} since {date}.',
     storyFlat: 'Steady at {b} since {date}.', curveLater: 'The chart will appear after 2 workouts.',
     demoMenu: 'Demo account: sample workouts, kept on this device and refreshed every day. Nothing is sent.', weeklyGoal: 'Weekly goal',
-    resetDemo: 'Reset demo', logout: 'Log out', language: 'Language',
+    resetDemo: 'Reset demo', logout: 'Log out', deleteAccount: 'Delete my account', deleteForGood: 'Delete for good',
+    deleteAccountBody: 'Your account, your {n} session(s), the exercises you created and your settings will be erased for good. To confirm, enter your password.', language: 'Language',
     today: 'today', yesterday: 'yesterday', daysAgo: '{n} days ago', onDate: 'on {date}',
     didIt: 'Done', notStarted: 'Not started yet',
     kind_sets: 'Strength', kindHint_sets: 'sets, reps, weight', kind_cardio: 'Cardio', kindHint_cardio: 'duration, speed, incline, laps…',

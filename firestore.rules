@@ -81,6 +81,8 @@ service cloud.firestore {
       allow read: if request.auth != null && (request.auth.uid == uid || request.auth.uid == 'ADMIN_UID');
       allow create: if signedIn(uid) && validUsage(request.resource.data, {});
       allow update: if signedIn(uid) && validUsage(request.resource.data, resource.data);
+      // Bouton « Supprimer mon compte »
+      allow delete: if signedIn(uid);
     }
 
     // « Une idée, un souci ? » (js/feedback.js) : tout le monde peut envoyer un message, même sans

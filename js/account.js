@@ -75,7 +75,30 @@ function openMenu() {
       ${feedbackOn() ? `<button class="btn-line" onclick="openFeedback()">${t('fbMenu')}<span class="btn-sub">${t('fbMenuSub')}</span></button>` : ''}
       <button class="btn-quiet" onclick="logout()">${DEMO ? t('leaveDemo') : t('logout')}</button>
       <a class="privacy-link" href="privacy-policy.html" target="_blank" rel="noopener">${t('privacy')}</a>
+      ${DEMO ? '' : `<button class="link-danger" onclick="openDeleteAccount()">${t('deleteAccount')}</button>`}
     </div>`);
+}
+function openDeleteAccount() {
+  openSheet(`
+    <div class="sheet-head"><h2 class="serif">${t('deleteAccount')}</h2>
+      <button class="icon-btn" onclick="closeSheet()" aria-label="${t('close')}">${icon('close')}</button></div>
+    <p class="muted">${t('deleteAccountBody', { n: Data.sessions.length })}</p>
+    <form id="delete-form" onsubmit="event.preventDefault(); submitDeleteAccount()">
+      <input class="input" type="password" id="delete-pw" autocomplete="current-password" placeholder="${t('passwordPhLogin')}" aria-label="${t('passwordPhLogin')}">
+      <p class="auth-msg hidden" id="delete-msg"></p>
+      <button class="btn-accent big" type="submit" id="delete-btn">${t('deleteForGood')}</button>
+    </form>`);
+  $('#delete-pw').focus();
+}
+async function submitDeleteAccount() {
+  const btn = $('#delete-btn'), msg = $('#delete-msg');
+  btn.disabled = true; msg.classList.add('hidden');
+  try { await Backend.deleteAccount($('#delete-pw').value); }
+  catch (e) {
+    console.error(e);
+    msg.textContent = authMessage(e && e.code); msg.classList.remove('hidden');
+    btn.disabled = false;
+  }
 }
 // Pseudo affiché à la place de l'e-mail (la connexion reste par e-mail)
 const pseudo = () => (prefs().pseudo || '').trim();
