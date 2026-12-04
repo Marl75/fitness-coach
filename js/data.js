@@ -50,7 +50,8 @@ function firebaseBackend() {
           const batch = db.batch(); qs.docs.forEach(d => batch.delete(d.ref)); await batch.commit();
         }
       }
-      await db.collection('usage').doc(user.uid).delete();
+      // Statistiques : refusé tant que les règles avec « allow delete » ne sont pas publiées ; ne bloque pas la suite
+      try { await db.collection('usage').doc(user.uid).delete(); } catch (e) { console.warn('Statistiques non effacées :', e); }
       await user.delete();
       try { await db.terminate(); await db.clearPersistence(); } catch (e) { console.warn('Copie locale non effacée :', e); }
       location.reload();
