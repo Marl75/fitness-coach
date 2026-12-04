@@ -38,6 +38,8 @@ const cases = [
   ['DENY', 'réglages : autre document', 'create', '/users/u1/settings/autre', me, null, { a: 1 }],
   ['DENY', 'collection inconnue sous le compte', 'create', '/users/u1/fichiers/f1', me, null, { a: 1 }],
   ['DENY', 'document du compte lui-même', 'create', '/users/u1', me, null, { a: 1 }],
+  ['ALLOW', 'usage : supprimer les siennes (suppression du compte)', 'delete', '/usage/u1', me, usage],
+  ['DENY', 'usage : supprimer celles d’un autre', 'delete', '/usage/u1', other, usage],
   ['ALLOW', 'usage : première visite', 'create', '/usage/u1', me, null, { email: 'a@b.fr', firstSeen: 5, lastSeen: 5, activityByMonth: {}, sessionCount: 0, routineCount: 0, customCount: 0, goalsCount: 0, lang: 'en' }],
   ['ALLOW', 'usage : premier compteur du mois (création)', 'create', '/usage/u1', me, null, { months: { [M]: { opens: 1, lastSeen: 5 } } }],
   ['ALLOW', 'usage : visite (champs généraux)', 'update', '/usage/u1', me, usage, merge(usage, { lastSeen: 9, sessionCount: 3, activityByMonth: { [M]: { days: 3 } } })],

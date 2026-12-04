@@ -36,6 +36,26 @@ function firebaseBackend() {
       try { await db.terminate(); await db.clearPersistence(); } catch (e) { console.warn('Copie locale non effacée :', e); }
       location.reload();
     },
+    // Suppression du compte : séances, exercices, réglages, statistiques, puis le compte.
+    // Firebase exige une connexion récente : on redemande le mot de passe. Il faut être en ligne.
+    async deleteAccount(password) {
+      if (navigator.onLine === false) throw { code: 'auth/network-request-failed' };
+      const user = auth.currentUser;
+      await user.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(user.email, password));
+      this.stop();
+      for (const name of ['sessions', 'exercises', 'settings']) {
+        for (;;) {
+          const qs = await col(name).limit(300).get({ source: 'server' });
+          if (qs.empty) break;
+          const batch = db.batch(); qs.docs.forEach(d => batch.delete(d.ref)); await batch.commit();
+        }
+      }
+      // Statistiques : refusé tant que les règles avec « allow delete » ne sont pas publiées ; ne bloque pas la suite
+      try { await db.collection('usage').doc(user.uid).delete(); } catch (e) { console.warn('Statistiques non effacées :', e); }
+      await user.delete();
+      try { await db.terminate(); await db.clearPersistence(); } catch (e) { console.warn('Copie locale non effacée :', e); }
+      location.reload();
+    },
     listen(emit) {
       const pending = { sessions: false, exercises: false, settings: false };
       const fromServer = { sessions: false, exercises: false, settings: false };
